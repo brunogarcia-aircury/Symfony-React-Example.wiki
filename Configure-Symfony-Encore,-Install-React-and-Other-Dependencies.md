@@ -4,7 +4,7 @@ composer require symfony/webpack-encore-pack
 ```
 Then add react dependencies:
 ```
-yarn add --dev react react-dom prop-types babel-preset-react
+yarn add --dev react react-dom prop-types babel-preset-react @babel/preset-react@
 yarn install
 ```
 Once you are done with the configuration process, move on to the enabling of React in your application and also set up an entry point for Webpack Encore by navigating to ./webpack.config.js. Edit the file as shown below:
@@ -83,8 +83,7 @@ Edit the application’s base template and include the compiled JavaScript file 
 </body>
 </html>
 ```
-Add babel preset: 
-``yarn add @babel/preset-react@ --dev``
+
 # Testing
 Run:
 ``yarn run encore dev --watch``
