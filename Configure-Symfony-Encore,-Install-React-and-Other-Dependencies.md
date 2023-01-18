@@ -15,7 +15,7 @@ Once you are done with the configuration process, move on to the enabling of Rea
      // ...
      .enableReactPreset()
      // uncomment to define the assets of the project
-     .addEntry('js/app', './assets/js/app.js');
+     .addEntry('app', './assets/js/app.js');
 ```
 # Create a Controller
 In the terminal, run the command mentioned below to create a controller named DefaultController:
@@ -43,7 +43,7 @@ class App extends React.Component {
 
     render() {
         return (
-            <h1>Hello World!!!</h1>
+            <h1>Hello World!!</h1>
         );
     }
 }
@@ -70,16 +70,15 @@ Edit the application’s base template and include the compiled JavaScript file 
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>{% block title %}Welcome!{% endblock %}</title>
-    {% block stylesheets %}{% endblock %}
+    <title>{% block title %}{% endblock %}</title>
+    {% block stylesheets %}
+       {{ encore_entry_link_tags('app') }}
+    {% endblock %}
 </head>
 <body>
 {% block body %}{% endblock %}
 {% block javascripts %}
-
-    <!-- Include the compiled script-->
-    <script type="text/javascript" src="{{ asset('build/js/app.js') }}"></script>
-
+    {{ encore_entry_script_tags('app') }}
 {% endblock %}
 </body>
 </html>
